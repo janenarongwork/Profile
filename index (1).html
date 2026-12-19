@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive futuristic resume site for Jannarong Jaikliang, a project coordinator in cybersecurity service delivery with business analysis and Power BI skills. Dark mission-control look with an animated network canvas, typing headline, experience timeline, skills, education and certifications. Also known as a portfolio or CV page.">
+<title>Jannarong Jaikliang</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: a SOC mission-control console. Live network canvas hero, then a scanned timeline and modular panels. */
+:root {
+  --bg: #070b14;
+  --surface: #0c1322;
+  --surface-2: #101a2e;
+  --line: #1c2b47;
+  --fg: #e7eef9;
+  --muted: #8da2c1;
+  --accent: #4de3ff;
+  --accent-2: #8f7dff;
+  --warm: #ffb454;
+  --glow: rgba(77, 227, 255, 0.18);
+  --f-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-block: 0 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: hidden;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 30; background: var(--bg);
+}
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: .22;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+}
+.wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* top bar */
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 12px 0; margin-bottom: 8px;
+  background: linear-gradient(var(--bg) 70%, transparent);
+  font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+}
+.bar .mark { display: flex; align-items: center; gap: 10px; color: var(--fg); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--glow); animation: ping 2s infinite; }
+@keyframes ping { 70% { box-shadow: 0 0 0 10px rgba(77,227,255,0); } 100% { box-shadow: 0 0 0 0 rgba(77,227,255,0); } }
+.bar nav { display: flex; gap: 20px; }
+.bar nav a { color: var(--muted); text-decoration: none; transition: color .2s; }
+.bar nav a:hover { color: var(--accent); }
+.clock { color: var(--muted); white-space: nowrap; }
+@media (max-width: 720px) { .bar nav { display: none; } }
+
+/* hero */
+.hero { position: relative; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: linear-gradient(160deg, rgba(12,19,34,.55), rgba(7,11,20,.2) 70%); }
+#net { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none; }
+.hero-inner { position: relative; padding: clamp(24px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; }
+@media (max-width: 760px) { .hero-inner { grid-template-columns: minmax(0, 1fr); } }
+.boot { font-family: var(--f-mono); font-size: 12px; color: var(--muted); line-height: 1.9; margin-bottom: 20px; }
+.boot b { color: var(--accent); font-weight: 500; }
+.boot span { display: block; opacity: 0; animation: line .4s forwards; }
+.boot span:nth-child(1) { animation-delay: .1s } .boot span:nth-child(2) { animation-delay: .5s } .boot span:nth-child(3) { animation-delay: .9s }
+@keyframes line { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+h1 {
+  font-family: var(--f-display); font-weight: 700; text-transform: uppercase; text-wrap: balance;
+  font-size: clamp(2.2rem, 7vw, 4.6rem); line-height: 1; letter-spacing: .01em; margin: 0 0 18px;
+  background: linear-gradient(100deg, var(--fg) 30%, var(--accent) 75%, var(--accent-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  position: relative;
+}
+h1::after { content: attr(data-text); position: absolute; left: 0; top: 0; z-index: -1; color: var(--accent); filter: blur(22px); opacity: .35; -webkit-text-fill-color: var(--accent); }
+.role { font-family: var(--f-mono); font-size: clamp(.85rem, 2.4vw, 1.05rem); color: var(--accent); min-height: 1.6em; letter-spacing: .06em; }
+.caret { display: inline-block; width: .6ch; height: 1.1em; background: var(--accent); vertical-align: -.18em; margin-left: 3px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.summary { max-width: 62ch; color: var(--muted); margin: 18px 0 26px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  font-family: var(--f-mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
+  padding: 11px 18px; border: 1px solid var(--accent); color: var(--bg); background: var(--accent); border-radius: 3px;
+  transition: transform .2s, box-shadow .2s, background .2s, color .2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px var(--glow); }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.ghost:hover { background: var(--glow); }
+
+/* identity ring */
+.ring { position: relative; width: clamp(150px, 22vw, 210px); aspect-ratio: 1; margin: 0 auto; max-width: 100%; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ring .spin-a { transform-origin: 50% 50%; animation: spin 18s linear infinite; }
+.ring .spin-b { transform-origin: 50% 50%; animation: spin 28s linear infinite reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.ring .core { position: absolute; inset: 17%; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, var(--surface-2), var(--bg)); border: 1px solid var(--line); font-family: var(--f-display); font-weight: 700; font-size: clamp(1.8rem, 5vw, 2.6rem); color: var(--accent); letter-spacing: .04em; text-shadow: 0 0 18px var(--glow); }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
+.stat { border: 1px solid var(--line); background: var(--surface); padding: 16px 18px; border-radius: 4px; }
+.stat .n { font-family: var(--f-display); font-weight: 600; font-size: 2rem; line-height: 1.1; color: var(--fg); font-variant-numeric: tabular-nums; }
+.stat .l { font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+/* sections */
+section { margin-top: clamp(48px, 8vw, 88px); }
+.sec-h { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; }
+.sec-h h2 { font-family: var(--f-display); font-size: clamp(1.3rem, 3.4vw, 1.8rem); text-transform: uppercase; letter-spacing: .08em; margin: 0; font-weight: 600; }
+.sec-h .tag { font-family: var(--f-mono); font-size: 11px; color: var(--accent); letter-spacing: .12em; text-transform: uppercase; border: 1px solid var(--line); padding: 3px 8px; border-radius: 2px; white-space: nowrap; }
+.sec-h .rule { flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); min-width: 12px; }
+
+.reveal { opacity: .35; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* panels with cursor glow */
+.panel {
+  position: relative; border: 1px solid var(--line); background: var(--surface); border-radius: 4px; padding: 22px 24px;
+  overflow: hidden; transition: border-color .25s, transform .25s;
+}
+.panel::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 70%);
+}
+.panel:hover { border-color: rgba(77,227,255,.5); }
+.panel:hover::before { opacity: 1; }
+.panel > * { position: relative; }
+
+/* timeline */
+.timeline { position: relative; display: grid; gap: 18px; padding-left: 34px; }
+.timeline::before { content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+.timeline::after {
+  content: ""; position: absolute; left: 6px; top: 0; width: 6px; height: 80px; border-radius: 3px;
+  background: linear-gradient(transparent, var(--accent), transparent); animation: scan 5s ease-in-out infinite; filter: drop-shadow(0 0 6px var(--accent));
+}
+@keyframes scan { 0% { top: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: calc(100% - 80px); opacity: 0; } }
+.job { position: relative; }
+.job::before { content: ""; position: absolute; left: -34px; top: 26px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 0 12px var(--glow); }
+.job.past::before { border-color: var(--accent-2); box-shadow: 0 0 12px rgba(143,125,255,.25); }
+.job-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline; }
+.job h3 { font-family: var(--f-display); font-size: 1.25rem; margin: 0; font-weight: 600; }
+.when { font-family: var(--f-mono); font-size: 12px; color: var(--accent); letter-spacing: .04em; }
+.job.past .when { color: var(--accent-2); }
+.titles { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.pill { font-family: var(--f-mono); font-size: 12px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--fg); background: var(--surface-2); }
+.pill em { font-style: normal; color: var(--muted); margin-left: 6px; }
+.now { color: var(--warm); border-color: rgba(255,180,84,.45); }
+ul.pts { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+ul.pts li { position: relative; padding-left: 20px; color: var(--muted); }
+ul.pts li::before { content: "›"; position: absolute; left: 2px; color: var(--accent); font-family: var(--f-mono); }
+.label { font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 14px; }
+
+/* skills */
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.grid-3 h3 { font-family: var(--f-display); font-size: 1rem; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 14px; color: var(--accent); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 13.5px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 3px; background: var(--surface-2); transition: border-color .2s, box-shadow .2s, transform .2s; }
+.chip:hover { border-color: var(--accent); box-shadow: 0 0 16px var(--glow); transform: translateY(-2px); }
+.soft { margin-top: 14px; }
+.soft .chip { border-style: dashed; color: var(--muted); }
+
+/* education */
+.edu { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.edu .deg { font-family: var(--f-display); font-size: 1.15rem; font-weight: 600; margin: 4px 0; }
+.edu .gpa { font-family: var(--f-mono); color: var(--warm); font-size: 13px; }
+.edu p { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; }
+.edu .uni { font-size: 14px; color: var(--muted); }
+
+/* certs */
+.certs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 10px 14px; margin: 0; padding: 0; list-style: none; }
+.certs li {
+  display: grid; grid-template-columns: 14ch minmax(0, 1fr); column-gap: 16px; align-items: start;
+  padding: 12px 16px; border: 1px solid var(--line); background: var(--surface); border-radius: 3px;
+  transition: border-color .2s, transform .2s;
+}
+.certs li:hover { border-color: var(--accent); transform: translateX(4px); }
+.certs time { font-family: var(--f-mono); font-size: 12px; line-height: 1.6; color: var(--accent); white-space: nowrap; padding-top: 2px; }
+.certs span { min-width: 0; font-size: 14.5px; line-height: 1.5; overflow-wrap: break-word; text-wrap: pretty; }
+@media (max-width: 420px) {
+  .certs li { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+}
+
+/* contact */
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.row .k { font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.row .v { overflow-wrap: anywhere; min-width: 0; user-select: all; }
+.copy { font-family: var(--f-mono); font-size: 11px; background: transparent; color: var(--accent); border: 1px solid var(--line); border-radius: 3px; padding: 4px 9px; cursor: pointer; transition: border-color .2s, background .2s; flex: none; }
+.copy:hover { border-color: var(--accent); background: var(--glow); }
+.ref h3 { margin: 0; font-family: var(--f-display); font-size: 1.1rem; font-weight: 600; }
+.ref .sub { color: var(--muted); font-size: 14px; }
+.lang { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line); font-family: var(--f-mono); font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+a.copy { text-decoration: none; display: inline-block; }
+.acts { display: flex; gap: 6px; flex: none; }
+.ext { font-family: var(--f-mono); font-size: 13px; color: var(--accent); text-decoration: none; border-bottom: 1px dashed var(--accent); transition: color .2s, border-color .2s; }
+.ext:hover { color: var(--fg); border-bottom-color: var(--fg); }
+
+/* translucent surfaces so the fixed network stays visible while scrolling */
+.panel, .stat, .certs li { background: rgba(12, 19, 34, .62); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+  .boot span { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header class="bar">
+    <div class="mark"><span class="dot" aria-hidden="true"></span><span>JJ // Online</span></div>
+    <nav aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#certs">Certifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="clock" id="clock" aria-label="Bangkok time">BKK --:--:--</div>
+  </header>
+
+  <main>
+    <div class="hero" id="top">
+      <div class="hero-inner">
+        <div>
+          <div class="boot" aria-hidden="true">
+            <span>&gt; loading profile <b>OK</b></span>
+            <span>&gt; modules: coordination · delivery · analysis <b>OK</b></span>
+            <span>&gt; status: <b>available for new missions</b></span>
+          </div>
+          <h1 data-text="Jannarong Jaikliang">Jannarong Jaikliang</h1>
+          <div class="role" aria-live="off"><span id="typed"></span><span class="caret" aria-hidden="true"></span></div>
+          <p class="summary">Engineering and technology professional with experience in project coordination, cybersecurity service delivery, and software requirements analysis. Skilled in coordinating cross-functional teams, managing project documentation and deliverables, developing test plans and test cases, and creating data visualizations using Microsoft Power BI. Experienced in tracking project activities using Microsoft Planner, with strong analytical, communication, and problem-solving skills focused on effective project delivery and business process improvement.</p>
+          <div class="cta">
+            <a class="btn" href="#experience">View experience</a>
+            <a class="btn ghost" href="#contact">Get in touch</a>
+            <a class="btn ghost" data-track="portfolio" href="https://sites.google.com/view/profilejanenarong/home" target="_blank" rel="noopener noreferrer">Website portfolio ↗</a>
+          </div>
+        </div>
+        <div class="ring" aria-hidden="true">
+          <svg viewBox="0 0 200 200" fill="none">
+            <defs>
+              <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#4de3ff"/><stop offset="1" stop-color="#8f7dff"/>
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="96" stroke="#1c2b47" stroke-width="1"/>
+            <g class="spin-a"><circle cx="100" cy="100" r="90" stroke="url(#rg)" stroke-width="2" stroke-dasharray="40 24 6 24" stroke-linecap="round"/></g>
+            <g class="spin-b"><circle cx="100" cy="100" r="80" stroke="#4de3ff" stroke-opacity=".55" stroke-width="1" stroke-dasharray="2 8"/><circle cx="100" cy="20" r="3.5" fill="#ffb454"/></g>
+          </svg>
+          <div class="core">JJ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><div class="n" data-count="4.00" data-dec="2">4.00</div><div class="l">Master's GPA</div></div>
+      <div class="stat"><div class="n" data-count="10">10</div><div class="l">Trainings &amp; certifications</div></div>
+      <div class="stat"><div class="n">Feb 2025</div><div class="l">Joined Cybertron</div></div>
+      <div class="stat"><div class="n">TH · EN</div><div class="l">Native · Upper-intermediate</div></div>
+    </div>
+
+    <section id="experience">
+      <div class="sec-h"><h2>Professional experience</h2><span class="tag">Timeline</span><span class="rule"></span></div>
+      <div class="timeline">
+
+        <article class="job panel reveal">
+          <div class="job-top"><h3>Cybertron Co., Ltd</h3><span class="when">Feb. 3, 2025 – Present</span></div>
+          <div class="titles">
+            <span class="pill now">Senior Project Coordinator<em>Jul. 1, 2025 – Present</em></span>
+            <span class="pill">Project Coordinator<em>Feb. 3, 2025 – Jun. 30, 2025</em></span>
+          </div>
+          <div class="label">Responsibility</div>
+          <ul class="pts">
+            <li>Manage customer relationships and coordinate project planning and service delivery across cybersecurity consulting and security monitoring services, including developing scenario flows and scripts for Incident Response Plan (IRP) exercises, phishing email simulations, and security awareness training.</li>
+            <li>Coordinate with SOC operations, project managers, and security engineering teams to align stakeholders, resources, and project activities while monitoring risks and issues, assessing impacts, and tracking mitigation actions to keep projects on schedule.</li>
+            <li>Led the adoption of Microsoft Planner for company-wide project management, supporting task assignment, project tracking, and progress monitoring, while using Microsoft To Do to manage individual tasks and priorities.</li>
+            <li>Collected and analyzed monthly performance data for customer presentations, monitored service performance, followed up on client requests, and coordinated issue resolution with relevant teams.</li>
+            <li>Organize project kick-off meetings, manage project documentation, and monitor project scope, timelines, milestones, and deliverables against TOR requirements and objectives, coordinating with stakeholders to ensure projects stay on track and meet deadlines.</li>
+            <li>Use AI and Google Apps Script to automate ThaiCERT cybersecurity news monitoring and create infographics to communicate cybersecurity recommendations to customers.</li>
+          </ul>
+        </article>
+
+        <article class="job past panel reveal">
+          <div class="job-top"><h3>Freelance Projects</h3><span class="when">Sep. 9, 2024 – Jan. 31, 2025</span></div>
+          <div class="label">Responsibility</div>
+          <ul class="pts">
+            <li>Reviewed software requirements and developed test plans and test cases.</li>
+            <li>Created data visualization dashboards and reports using Microsoft Power BI.</li>
+            <li>Created photo and video content for reviews and freelance photography projects.</li>
+          </ul>
+        </article>
+
+        <article class="job past panel reveal">
+          <div class="job-top"><h3>Woodwork Co., Ltd</h3><span class="when">Jun. 26, 2023 – Sep. 5, 2024</span></div>
+          <div class="titles">
+            <span class="pill">Chief, Rubberwood Plot Section<em>Jan 1, 2024 – Sep 5, 2024</em></span>
+            <span class="pill">Log Purchasing Station Staff<em>Jun 26, 2023 – Dec 31, 2023</em></span>
+          </div>
+          <div class="label">Responsibility</div>
+          <ul class="pts">
+            <li>Coordinated with suppliers, selected suitable raw materials, and developed a mobile application to support purchasing price assessments.</li>
+          </ul>
+        </article>
+
+        <article class="job past panel reveal">
+          <div class="job-top"><h3>Wanchai Stainless Engineering Co., Ltd</h3><span class="when">May 3, 2019 – Jun. 14, 2019</span></div>
+          <div class="titles"><span class="pill">Summer Internship</span></div>
+          <ul class="pts">
+            <li>Observed machine installation and gained hands-on experience in production operations.</li>
+            <li>Studied mixing tank design using AutoCAD and supported storage room layout planning.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="sec-h"><h2>Skills</h2><span class="tag">Toolkit</span><span class="rule"></span></div>
+      <div class="grid-3">
+        <div class="panel reveal">
+          <h3>Project management &amp; coordination</h3>
+          <div class="chips">
+            <span class="chip">Microsoft Planner / Microsoft To Do</span>
+            <span class="chip">Microsoft Office (Word, Excel, PowerPoint)</span>
+            <span class="chip">Milestone &amp; Deliverable Tracking</span>
+            <span class="chip">Risk &amp; Issue Tracking</span>
+          </div>
+        </div>
+        <div class="panel reveal">
+          <h3>Business analysis &amp; data</h3>
+          <div class="chips">
+            <span class="chip">Software Requirements Analysis</span>
+            <span class="chip">Test Planning &amp; Test Case Design</span>
+            <span class="chip">Data Flow Diagrams</span>
+            <span class="chip">Microsoft Power BI</span>
+          </div>
+        </div>
+        <div class="panel reveal">
+          <h3>Digital &amp; technology</h3>
+          <div class="chips">
+            <span class="chip">Google Apps Script / AppSheet</span>
+            <span class="chip">Microsoft 365 Copilot</span>
+            <span class="chip">Canva / Adobe Photoshop</span>
+            <span class="chip">ChatGPT / Claude</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel soft reveal">
+        <h3 style="font-family:var(--f-display);font-size:1rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 14px;color:var(--accent-2);font-weight:600">Soft skills</h3>
+        <div class="chips">
+          <span class="chip">Stakeholder Communication</span><span class="chip">Leadership</span><span class="chip">Analytical Thinking</span>
+          <span class="chip">Problem-solving</span><span class="chip">Adaptability</span><span class="chip">Time Management</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="sec-h"><h2>Education</h2><span class="tag">King Mongkut's University of Technology North Bangkok</span><span class="rule"></span></div>
+      <div class="edu">
+        <div class="panel reveal">
+          <div class="when">2021 – 2023</div>
+          <div class="deg">Master's Degree</div>
+          <div class="uni">Materials Handling and Logistics Engineering</div>
+          <div class="gpa">GPA 4.00</div>
+          <p><strong style="color:var(--fg);font-weight:500">Thesis:</strong> Development of a Mobile Application Using MIT App Inventor to Improve Spare Parts Inventory Efficiency.</p>
+          <p>Relevant areas: Business Analysis &amp; Application Development</p>
+          <p><a class="ext" data-track="journal" href="https://ph01.tci-thaijo.org/index.php/lej/article/view/251274/170947" target="_blank" rel="noopener noreferrer">View journal ↗</a></p>
+        </div>
+        <div class="panel reveal">
+          <div class="when">2016 – 2020</div>
+          <div class="deg">Bachelor's Degree</div>
+          <div class="uni">Industrial and Logistics Engineering Technology</div>
+          <div class="gpa">GPA 2.89</div>
+          <p><strong style="color:var(--fg);font-weight:500">Research:</strong> Map-Based Data Visualization of Dengue Fever Cases Using Microsoft Power BI.</p>
+          <p>Relevant areas: Data Analytics &amp; Data Visualization</p>
+          <p><a class="ext" data-track="research" href="https://drive.google.com/file/d/1TjY_zvMSNU997aRVMGGtbk-omfcoA6rL/view" target="_blank" rel="noopener noreferrer">View research ↗</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="certs">
+      <div class="sec-h"><h2>Training &amp; certifications</h2><span class="tag">Log</span><span class="rule"></span></div>
+      <ul class="certs reveal">
+        <li><time>Nov. 8, 2026</time><span>AI-Driven Storytelling</span></li>
+        <li><time>Jul. 22, 2026</time><span>Certified in Cybersecurity</span></li>
+        <li><time>Jul. 22, 2026</time><span>Microsoft 365 Copilot</span></li>
+        <li><time>Nov. 25, 2024</time><span>Database Management with SQL</span></li>
+        <li><time>Nov. 23, 2024</time><span>Trained and Workshop to Introduction Software Testing</span></li>
+        <li><time>Nov. 11, 2024</time><span>Web Page Authoring with HTML and CSS</span></li>
+        <li><time>Oct. 21, 2024</time><span>Excel (Vlookup, Pivot, If) for Entrepreneurs</span></li>
+        <li><time>Sep. 26, 2024</time><span>Software Project Management Essentials</span></li>
+        <li><time>Sep. 20, 2024</time><span>Software Quality Assurance and Testing</span></li>
+        <li><time>Sep. 19, 2024</time><span>Introduction to Data Analytics</span></li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <div class="sec-h"><h2>Contact</h2><span class="tag">Open channel</span><span class="rule"></span></div>
+      <div class="contact">
+        <div class="panel reveal">
+          <div class="row"><div><div class="k">Phone</div><div class="v">091-8257971</div></div><button class="copy" data-copy="091-8257971">Copy</button></div>
+          <div class="row"><div><div class="k">LINE</div><div class="v">j172540</div></div><span class="acts"><a class="copy" data-track="line" href="http://line.me/ti/p/a17_24WyKg" target="_blank" rel="noopener noreferrer">Open</a><button class="copy" data-copy="j172540">Copy</button></span></div>
+          <div class="row"><div><div class="k">Email</div><div class="v">janeworkinganytime@gmail.com</div></div><button class="copy" data-copy="janeworkinganytime@gmail.com">Copy</button></div>
+          <div class="row"><div><div class="k">Website</div><div class="v">Website portfolio</div></div><a class="copy" data-track="portfolio" href="https://sites.google.com/view/profilejanenarong/home" target="_blank" rel="noopener noreferrer">Open</a></div>
+        </div>
+        <div class="panel ref reveal">
+          <div class="k" style="font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Professional reference</div>
+          <h3>Benjawan Chumchuasai</h3>
+          <div class="sub">Assistant Project Manager · Cybertron Co., Ltd.</div>
+          <div class="row" style="margin-top:10px"><div><div class="k">Phone</div><div class="v">097-1474161</div></div><button class="copy" data-copy="097-1474161">Copy</button></div>
+          <div class="row"><div><div class="k">Email</div><div class="v">Benjawan22.c@gmail.com</div></div><button class="copy" data-copy="Benjawan22.c@gmail.com">Copy</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Jannarong Jaikliang · Project coordination | IT project delivery | Business analysis</span>
+    <span>End of transmission</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* clock, Bangkok time */
+  var clock = document.getElementById('clock');
+  var fmt;
+  try { fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Bangkok', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }); } catch (e) { fmt = null; }
+  function tick() { if (fmt) clock.textContent = 'BKK ' + fmt.format(new Date()); }
+  tick(); setInterval(tick, 1000);
+
+  /* typing headline */
+  var roles = ['PROJECT COORDINATION', 'IT PROJECT DELIVERY', 'BUSINESS ANALYSIS'];
+  var typed = document.getElementById('typed');
+  if (reduce) { typed.textContent = roles.join('  |  '); }
+  else {
+    var ri = 0, ci = 0, del = false;
+    (function step() {
+      var word = roles[ri];
+      typed.textContent = word.slice(0, ci);
+      var wait = del ? 28 : 70;
+      if (!del && ci === word.length) { del = true; wait = 1500; }
+      else if (del && ci === 0) { del = false; ri = (ri + 1) % roles.length; wait = 350; }
+      else { ci += del ? -1 : 1; }
+      setTimeout(step, wait);
+    })();
+  }
+
+  /* scroll reveal (content stays readable at rest) */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  } else { items.forEach(function (el) { el.classList.add('in'); }); }
+
+  /* cursor glow on panels */
+  document.querySelectorAll('.panel').forEach(function (p) {
+    p.addEventListener('pointermove', function (e) {
+      var r = p.getBoundingClientRect();
+      p.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      p.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  /* copy buttons */
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var text = b.getAttribute('data-copy');
+      var done = function () { var o = b.textContent; b.textContent = 'Copied'; setTimeout(function () { b.textContent = o; }, 1400); };
+      var fallback = function () {
+        var v = b.previousElementSibling ? b.parentNode.querySelector('.v') : null;
+        if (v) { var rg = document.createRange(); rg.selectNodeContents(v); var s = window.getSelection(); s.removeAllRanges(); s.addRange(rg); }
+        b.textContent = 'Selected'; setTimeout(function () { b.textContent = 'Copy'; }, 1400);
+      };
+      try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+    });
+  });
+
+  /* network canvas */
+  var cv = document.getElementById('net');
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), pts = [], mouse = { x: -999, y: -999 }, running = true;
+  function size() {
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.max(24, Math.min(90, Math.round(W * H / 16000)));
+    pts = [];
+    for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, hot: Math.random() < .08 });
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    var link = 120;
+    for (var i = 0; i < pts.length; i++) {
+      var a = pts[i];
+      if (!reduce) {
+        a.x += a.vx; a.y += a.vy;
+        if (a.x < 0 || a.x > W) a.vx *= -1;
+        if (a.y < 0 || a.y > H) a.vy *= -1;
+        var dx = mouse.x - a.x, dy = mouse.y - a.y, d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 140 && d > 1) { a.x += dx / d * .6; a.y += dy / d * .6; }
+      }
+      for (var j = i + 1; j < pts.length; j++) {
+        var b = pts[j], ex = a.x - b.x, ey = a.y - b.y, dist = Math.sqrt(ex * ex + ey * ey);
+        if (dist < link) {
+          ctx.strokeStyle = 'rgba(77,227,255,' + (0.28 * (1 - dist / link)) + ')';
+          ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = a.hot ? '#ffb454' : '#4de3ff';
+      ctx.globalAlpha = a.hot ? .95 : .7;
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.hot ? 2.6 : 1.6, 0, 6.2832); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+  }
+  function loop() { if (running) draw(); if (!reduce) requestAnimationFrame(loop); }
+  size(); draw();
+  if (!reduce) requestAnimationFrame(loop);
+  window.addEventListener('resize', size);
+  window.addEventListener('pointermove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; });
+  document.addEventListener('pointerleave', function () { mouse.x = mouse.y = -999; });
+  document.addEventListener('visibilitychange', function () { running = !document.hidden; });
+})();
+</script>
+</body>
+</html>
